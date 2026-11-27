@@ -1,7 +1,7 @@
 {
   "name": "keycloak-kit-theme",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Keycloak login theme: React, Tailwind CSS and shadcn/ui, built with Keycloakify. Branded from environment variables.",
   "type": "module",
   "scripts": {
