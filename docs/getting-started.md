@@ -16,6 +16,10 @@ dist_keycloak/keycloak-kit-theme.jar
 
 Requirements: Node 20+, Java 17+, Maven 3.9+.
 
+## Localhost, no DNS
+
+Use `http://localhost:8180` as `KEYCLOAK_PUBLIC_URL`; no DNS or TLS is needed for local development. The bundled `compose.yaml` does exactly that.
+
 ## Install with a volume
 
 ```yaml
