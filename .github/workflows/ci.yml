@@ -40,7 +40,7 @@ jobs:
 
   publish-image:
     name: Publish Keycloak Login Theme image
-    if: github.event_name == 'release' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')))
+    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')))
     needs: build
     permissions:
       contents: read
