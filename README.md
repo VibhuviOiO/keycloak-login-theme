@@ -4,6 +4,8 @@ A Keycloakify login theme in React, Tailwind CSS and shadcn/ui.
 
 Product: **Keycloak Login Theme by VibhuviOiO**.
 
+Docs: [Getting started](docs/getting-started.md) · [Branding](docs/branding.md) · [Configuration](docs/configuration.md) · [Screenshots](docs/screenshots.md).
+
 This repository contains **only** the login theme and a Keycloak image with the theme baked in. It does not contain
 the Identity Console account/admin application.
 
