@@ -1,0 +1,42 @@
+name: keycloak-login-theme
+
+services:
+  db:
+    image: postgres:17.2-alpine
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
+      interval: 5s
+      retries: 30
+
+  keycloak:
+    image: vibhuvioio/keycloak-login-theme:${KEYCLOAK_VERSION:-26.8.2}
+    command: start-dev
+    ports:
+      - "${KEYCLOAK_PORT:-8180}:8080"
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://db:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${DB_PASSWORD}
+      KC_HOSTNAME: ${KEYCLOAK_PUBLIC_URL}
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: xforwarded
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD}
+      BRAND_NAME: ${BRAND_NAME}
+      BRAND_COLOR: ${BRAND_COLOR}
+      BRAND_TAGLINE: ${BRAND_TAGLINE}
+      BRAND_LOGO_URL: ${BRAND_LOGO_URL}
+      BRAND_NOTICE: ${BRAND_NOTICE}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
