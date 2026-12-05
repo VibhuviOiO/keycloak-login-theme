@@ -9,3 +9,15 @@ Add more screenshots for:
 - TOTP setup;
 - error page;
 - branded mobile view.
+
+## Register
+
+![Register](screenshots/register.png)
+
+Registration is a Keycloak realm setting:
+
+```text
+Realm settings → Login → User registration = On
+```
+
+For invite-only companies, keep it off.

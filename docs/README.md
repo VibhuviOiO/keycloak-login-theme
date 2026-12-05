@@ -4,6 +4,8 @@ A branded login theme for Keycloak, built with Keycloakify, React, Tailwind CSS 
 
 ![Login](screenshots/login.png)
 
+![Register](screenshots/register.png)
+
 | Guide | Covers |
 |---|---|
 | [Getting started](getting-started.md) | Build, install and set the theme |
